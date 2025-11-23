@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate Food - Smart Food Connect</title>
+
+    <style>
+      body {
+        background: url("https://images.unsplash.com/photo-1498579809087-ef1e558fd1da")
+          center/cover no-repeat fixed;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        padding-top: 60px;
+      }
+
+      .overlay {
+        background: rgba(0, 0, 0, 0.4);
+        min-height: 100vh;
+        padding-bottom: 30px;
+      }
+
+      .navbar {
+        background: #6a0aca;
+        padding: 14px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      .navbar .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .navbar .logo img {
+        height: 36px;
+        margin-right: 10px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 18px;
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      .nav-links a.active {
+        text-decoration: underline;
+      }
+
+      .form-wrapper {
+        max-width: 650px;
+        margin: 40px auto;
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.85),
+            rgba(255, 255, 255, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        color: #6a0aca;
+        font-size: 30px;
+        margin-bottom: 25px;
+      }
+
+      .input-label {
+        font-weight: bold;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #333;
+      }
+
+      .icon {
+        width: 20px;
+        opacity: 0.75;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+
+      .error {
+        font-size: 13px;
+        color: red;
+        height: 16px;
+        margin-bottom: 6px;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        background: #6a0aca;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+      }
+
+      button:hover {
+        background: #5408a5;
+      }
+
+      .loc-btn {
+        background: #ff7b00;
+        margin-bottom: 10px;
+      }
+
+      .view-btn {
+        background: #008cba;
+      }
+
+      footer {
+        text-align: center;
+        color: white;
+        padding: 15px;
+        font-size: 14px;
+        margin-top: 20px;
+        background: rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="overlay">
+      <nav class="navbar">
+        <div class="logo">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"
+            alt="Logo"
+          />
+          Smart Food Connect
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="donate.html" class="active">Donate</a>
+          <a href="request.html">Request</a>
+          <a href="records.html">Records</a>
+          <a href="about.html">About Us</a>
+        </div>
+      </nav>
+
+      <div class="form-wrapper">
+        <h2>Donate Food</h2>
+
+        <label class="input-label">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png"
+            class="icon"
+          />
+          Your Name
+        </label>
+        <input id="d_name" type="text" placeholder="Enter your name" />
+        <small id="err_name" class="error"></small>
+
+        <label class="input-label">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/159/159832.png"
+            class="icon"
+          />
+          Contact Number
+        </label>
+        <input
+          id="d_phone"
+          type="text"
+          placeholder="Enter phone number"
+          maxlength="10"
+        />
+        <small id="err_phone" class="error"></small>
+
+        <label class="input-label">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"
+            class="icon"
+          />
+          Food Type
+        </label>
+        <select id="d_type">
+          <option value="">Select Food Type</option>
+          <option>Cooked Food</option>
+          <option>Raw Food</option>
+          <option>Baked Items</option>
+          <option>Vegetables</option>
+        </select>
+        <small id="err_type" class="error"></small>
+
+        <label class="input-label">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/929/929430.png"
+            class="icon"
+          />
+          Quantity (Kg)
+        </label>
+        <input id="d_qty" type="text" placeholder="Enter quantity" />
+        <small id="err_qty" class="error"></small>
+
+        <label class="input-label">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/689/689476.png"
+            class="icon"
+          />
+          Location
+        </label>
+        <input id="d_loc" type="text" placeholder="Enter location" />
+        <button class="loc-btn" onclick="autoLocation()">
+          📍 Auto Detect Location
+        </button>
+        <small id="err_loc" class="error"></small>
+
+        <label class="input-label">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/1828/1828970.png"
+            class="icon"
+          />
+          Pickup Date & Time
+        </label>
+        <input id="d_time" type="datetime-local" />
+        <small id="err_time" class="error"></small>
+
+        <button onclick="submitDonation()">Submit Donation</button>
+        <button class="view-btn" onclick="window.location.href='records.html'">
+          View Donations
+        </button>
+      </div>
+
+      <footer>© 2025 Smart Food Connect</footer>
+    </div>
+
+    <script>
+      const phoneField = document.getElementById("d_phone");
+      const qtyField = document.getElementById("d_qty");
+      const timeField = document.getElementById("d_time");
+
+      // Only allow numeric input
+      phoneField.addEventListener("input", () => {
+        phoneField.value = phoneField.value.replace(/\D/g, "");
+      });
+      qtyField.addEventListener("input", () => {
+        qtyField.value = qtyField.value.replace(/\D/g, "");
+      });
+
+      // Auto detect location
+      async function autoLocation() {
+        if (!navigator.geolocation) {
+          alert("❌ Location not supported");
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          const url = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`;
+          const res = await fetch(url);
+          const data = await res.json();
+
+          const place =
+            data.address.city ||
+            data.address.town ||
+            data.address.village ||
+            "";
+          const state = data.address.state || "";
+          const country = data.address.country || "";
+          const pincode = data.address.postcode || "";
+
+          document.getElementById(
+            "d_loc"
+          ).value = `${place}, ${state}, ${country}${
+            pincode ? " - " + pincode : ""
+          }`;
+        });
+      }
+
+      // Set minimum datetime to current datetime
+      function setMinDateTime() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        timeField.min = `${year}-${month}-${day}T${hours}:${minutes}`;
+      }
+
+      setMinDateTime();
+
+      function submitDonation() {
+        const nameField = document.getElementById("d_name");
+        const phoneField = document.getElementById("d_phone");
+        const typeField = document.getElementById("d_type");
+        const qtyField = document.getElementById("d_qty");
+        const locField = document.getElementById("d_loc");
+        const timeField = document.getElementById("d_time");
+
+        const name = nameField.value.trim();
+        const phone = phoneField.value.trim();
+        const type = typeField.value;
+        const qty = qtyField.value.trim();
+        const location = locField.value.trim();
+        const time = timeField.value.trim();
+
+        const now = new Date();
+        const selectedTime = new Date(time);
+
+        document.getElementById("err_name").innerText = name
+          ? ""
+          : "Name required";
+        document.getElementById("err_phone").innerText = /^[0-9]{10}$/.test(
+          phone
+        )
+          ? ""
+          : "Enter valid 10-digit number";
+        document.getElementById("err_type").innerText = type
+          ? ""
+          : "Select food type";
+        document.getElementById("err_qty").innerText =
+          qty && !isNaN(qty) ? "" : "Enter valid quantity";
+        document.getElementById("err_loc").innerText = location
+          ? ""
+          : "Location required";
+
+        if (!time) {
+          document.getElementById("err_time").innerText =
+            "Pickup time required";
+        } else if (selectedTime < now) {
+          document.getElementById("err_time").innerText =
+            "Cannot select past date/time";
+        } else {
+          document.getElementById("err_time").innerText = "";
+        }
+
+        if (
+          !name ||
+          !/^[0-9]{10}$/.test(phone) ||
+          !type ||
+          !qty ||
+          isNaN(qty) ||
+          !location ||
+          !time ||
+          selectedTime < now
+        )
+          return;
+
+        const data = {
+          name,
+          phone,
+          type,
+          qty,
+          location,
+          time,
+          createdAt: new Date().toISOString(),
+        };
+
+        const all = JSON.parse(localStorage.getItem("donations") || "[]");
+        all.push(data);
+        localStorage.setItem("donations", JSON.stringify(all));
+
+        alert("✅ Donation Submitted Successfully!");
+
+        // Clear the form
+        nameField.value = "";
+        phoneField.value = "";
+        typeField.value = "";
+        qtyField.value = "";
+        locField.value = "";
+        timeField.value = "";
+
+        document.getElementById("err_name").innerText = "";
+        document.getElementById("err_phone").innerText = "";
+        document.getElementById("err_type").innerText = "";
+        document.getElementById("err_qty").innerText = "";
+        document.getElementById("err_loc").innerText = "";
+        document.getElementById("err_time").innerText = "";
+
+        setMinDateTime(); // Reset min datetime
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Food Connect</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f7f7ff;
+        padding-top: 60px; /* space for fixed navbar */
+      }
+
+      .navbar {
+        background: #6a0aca;
+        padding: 14px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      .navbar .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .navbar .logo img {
+        height: 36px;
+        margin-right: 10px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 18px;
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      .nav-links a.active {
+        text-decoration: underline;
+      }
+
+      .hero {
+        height: calc(100vh - 60px);
+        background: url("  image/25bb804b-9d94-4ce8-9463-4a6f77ba7db2.jpeg")   center/cover no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+        margin-bottom: 20px;
+      }
+
+      .hero-buttons a {
+        display: inline-block;
+        background: #6a0aca;
+        padding: 12px 22px;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        margin: 0 8px;
+        transition: 0.3s;
+      }
+
+      .hero-buttons a:hover {
+        background: #5408a5;
+      }
+
+      footer {
+        background: #6a0aca;
+        color: white;
+        text-align: center;
+        padding: 18px 0;
+        font-size: 15px;
+        margin-top: 0;
+        letter-spacing: 0.3px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"
+          alt="Logo"
+        />
+        Smart Food Connect
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="donate.html">Donate</a>
+        <a href="request.html">Request</a>
+        <a href="records.html">Records</a>
+        <a href="about.html">About US</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Connecting Surplus Food With Those In Need</h1>
+        <p>Donate extra food or request meals from nearby donors. Together, we reduce waste and help our communities.</p>
+        <div class="hero-buttons">
+          <a href="donate.html">Donate Food</a>
+          <a href="request.html">Request Food</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2025 Smart Food Connect</footer>
+  </body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Records - Smart Food Connect</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url("https://images.unsplash.com/photo-1498579809087-ef1e558fd1da")
+          center/cover no-repeat fixed;
+        color: #333;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .overlay {
+        background: rgba(0, 0, 0, 0.4);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 0;
+      }
+
+      .navbar {
+        background: #6a0aca;
+        padding: 14px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .navbar .logo img {
+        height: 36px;
+        margin-right: 10px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-size: 16px;
+      }
+
+      .nav-links a.active,
+      .nav-links a:hover {
+        text-decoration: underline;
+      }
+
+      .records-container {
+        display: flex;
+        flex: 1;
+        max-width: 1400px;
+        margin: 20px auto;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .record-box {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        flex: 1 1 600px;
+        display: flex;
+        flex-direction: column;
+        min-width: 500px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #6a0aca;
+        margin-bottom: 15px;
+        flex-shrink: 0;
+      }
+
+      .table-wrapper {
+        overflow: auto;
+        min-height: 500px; /* Minimum height */
+        max-height: 500px; /* Maximum height */
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px; /* Allow horizontal scroll if screen is narrow */
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: left;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      th {
+        background: #6a0aca;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+
+      tr:nth-child(even) {
+        background: #f3f3f3;
+      }
+
+      .delete-btn {
+        background: #ff3b3b;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .delete-btn:hover {
+        background: #d60000;
+      }
+
+      footer {
+        text-align: center;
+        color: white;
+        padding: 15px;
+        font-size: 14px;
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      @media screen and (max-width: 1200px) {
+        .records-container {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="overlay">
+      <nav class="navbar">
+        <div class="logo">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"
+            alt="Logo"
+          />
+          Smart Food Connect
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="donate.html">Donate</a>
+          <a href="request.html">Request</a>
+          <a href="donations.html" class="active">Records</a>
+          <a href="about.html">About Us</a>
+        </div>
+      </nav>
+
+      <div class="records-container">
+        <div class="record-box">
+          <h2>Donations</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Type</th>
+                  <th>Qty</th>
+                  <th>Location</th>
+                  <th>Time</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="donationList"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="record-box">
+          <h2>Requests</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Type</th>
+                  <th>People</th>
+                  <th>Location</th>
+                  <th>Urgency</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="requestList"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2025 Smart Food Connect</footer>
+
+    <script>
+      const donationList = document.getElementById("donationList");
+      const donations = JSON.parse(localStorage.getItem("donations") || "[]");
+
+      function renderDonations() {
+        donationList.innerHTML = "";
+        donations.forEach((d, index) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>
+              <button class="delete-btn" onclick="deleteDonation(${index})">
+                <img src="https://cdn-icons-png.flaticon.com/512/1214/1214428.png" alt="Delete" style="width:16px; height:16px;">
+              </button>
+            </td>
+            <td>${d.name}</td>
+            <td>${d.phone}</td>
+            <td>${d.type}</td>
+            <td>${d.qty}</td>
+            <td>${d.location}</td>
+            <td>${new Date(d.time).toLocaleString()}</td>
+          `;
+          donationList.appendChild(row);
+        });
+      }
+
+      function deleteDonation(index) {
+        donations.splice(index, 1);
+        localStorage.setItem("donations", JSON.stringify(donations));
+        renderDonations();
+      }
+
+      const requestList = document.getElementById("requestList");
+      const requests = JSON.parse(localStorage.getItem("requests") || "[]");
+
+      function renderRequests() {
+        requestList.innerHTML = "";
+        requests.forEach((r, index) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>
+              <button class="delete-btn" onclick="deleteRequest(${index})">
+                <img src="https://cdn-icons-png.flaticon.com/512/1214/1214428.png" alt="Delete" style="width:16px; height:16px;">
+              </button>
+            </td>
+            <td>${r.name}</td>
+            <td>${r.phone}</td>
+            <td>${r.type}</td>
+            <td>${r.people}</td>
+            <td>${r.loc}</td>
+            <td>${r.level}</td>
+          `;
+          requestList.appendChild(row);
+        });
+      }
+
+      function deleteRequest(index) {
+        requests.splice(index, 1);
+        localStorage.setItem("requests", JSON.stringify(requests));
+        renderRequests();
+      }
+
+      renderDonations();
+      renderRequests();
+    </script>
+  </body>
+</html>
